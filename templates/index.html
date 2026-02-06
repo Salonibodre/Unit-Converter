@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Unit Converter</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>🌍 Unit Converter</h1>
+    <form method="POST">
+      <input type="number" name="value" placeholder="Enter value" required>
+
+      <select name="from_unit">
+        <option value="meter">Meter</option>
+        <option value="kilometer">Kilometer</option>
+        <option value="centimeter">Centimeter</option>
+        <option value="millimeter">Millimeter</option>
+        <option value="mile">Mile</option>
+        <option value="yard">Yard</option>
+        <option value="foot">Foot</option>
+        <option value="inch">Inch</option>
+      </select>
+
+      <span> ➡️ </span>
+
+      <select name="to_unit">
+        <option value="meter">Meter</option>
+        <option value="kilometer">Kilometer</option>
+        <option value="centimeter">Centimeter</option>
+        <option value="millimeter">Millimeter</option>
+        <option value="mile">Mile</option>
+        <option value="yard">Yard</option>
+        <option value="foot">Foot</option>
+        <option value="inch">Inch</option>
+      </select>
+
+      <button type="submit">Convert</button>
+    </form>
+
+    {% if result is not none %}
+    <div class="result">
+      <h2>✅ Result: {{ result }}</h2>
+    </div>
+    {% endif %}
+  </div>
+</body>
+</html>
